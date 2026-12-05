@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOF DENUX STORE</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050b18;color:white;
+ font-family:Arial,sans-serif
+}
+header{
+ padding:25px;text-align:center;
+ background:#09172d;border-bottom:2px solid #00aaff
+}
+h1{color:#00c8ff;text-shadow:0 0 15px #008cff}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:15px}
+button{
+ background:#092b4a;color:#00c8ff;
+ border:1px solid #00aaff;padding:12px;
+ border-radius:8px;cursor:pointer
+}
+.search{display:block;margin:15px auto;padding:13px;width:85%;max-width:450px;border-radius:8px}
+main{padding:20px;max-width:1000px;margin:auto}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.card{background:#0d1c32;padding:20px;border:1px solid #087cff;border-radius:12px}
+.card h3{color:#00c8ff}
+a{color:#00c8ff;text-decoration:none}
+footer{text-align:center;padding:25px;color:#8daac7}
+</style>
+</head>
+<body>
+<header>
+<h1>DOF DENUX STORE</h1>
+<p>YOUR ULTIMATE GAMING DESTINATION</p>
+</header>
+<nav>
+<button onclick="filter('All')">ALL GAMES</button>
+<button onclick="filter('PC')">PC GAMES</button>
+<button onclick="filter('Android')">ANDROID</button>
+<button onclick="filter('PS5')">PS5</button>
+<button onclick="filter('Free Fire')">FREE FIRE</button>
+</nav>
+<input class="search" id="search" placeholder="Search games..." oninput="showGames()">
+<main>
+<h2>🔥 POPULAR GAMES</h2>
+<div class="games" id="games"></div>
+</main>
+<footer>© 2026 DOF DENUX STORE</footer>
+<script>
+const games=[
+{name:"Steam Games",type:"PC",url:"https://store.steampowered.com/"},
+{name:"Epic Games",type:"PC",url:"https://store.epicgames.com/"},
+{name:"Google Play Games",type:"Android",url:"https://play.google.com/store/games"},
+{name:"PlayStation Store",type:"PS5",url:"https://store.playstation.com/"},
+{name:"Free Fire",type:"Free Fire",url:"https://ff.garena.com/"}
+];
+let category="All";
+function showGames(){
+let q=document.getElementById("search").value.toLowerCase();
+document.getElementById("games").innerHTML=games
+.filter(g=>(category==="All"||g.type===category)&&g.name.toLowerCase().includes(q))
+.map(g=>`<div class="card"><h3>${g.name}</h3><p>${g.type}</p><a href="${g.url}" target="_blank" rel="noopener">VISIT OFFICIAL SITE ↗</a></div>`)
+.join("");
+}
+function filter(c){category=c;showGames()}
+showGames();
+</script>
+</body>
+</html>
